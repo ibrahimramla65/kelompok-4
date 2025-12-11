@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HERLIN SHOP - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- FONT AWESOME ICON -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+    <header>
+        <h1>HERLIN SHOP</h1>
+        <p>Toko Online Skincare</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Dashboard</a>
+        <a href="menu.html">Daftar Menu</a>
+        <a href="orders.html">Daftar Pesanan</a>
+        <a href="about.html">Tentang</a>
+    </nav>
+
+    <div class="container">
+        <h2>Laporan Singkat</h2>
+
+        <div class="card-container">
+
+            <div class="card">
+                <i class="fas fa-box-open icon"></i>
+                <h3>Total Produk</h3>
+                <p id="totalProduk">5</p>
+            </div>
+
+            <div class="card">
+                <i class="fas fa-clipboard-list icon"></i>
+                <h3>Total Pesanan</h3>
+                <p id="totalPesanan">0</p>
+            </div>
+
+            <div class="card">
+                <i class="fas fa-clock icon"></i>
+                <h3>Pesanan Pending</h3>
+                <p id="pending">0</p>
+            </div>
+
+            <div class="card">
+                <i class="fas fa-check-circle icon"></i>
+                <h3>Pesanan Selesai</h3>
+                <p id="selesai">0</p>
+            </div>
+
+            <div class="card">
+                <i class="fas fa-cart-shopping icon"></i>
+                <h3>Total Barang Terjual</h3>
+                <p id="totalQty">0</p>
+            </div>
+
+            <div class="card">
+                <i class="fas fa-money-bill-wave icon"></i>
+                <h3>Total Pendapatan</h3>
+                <p id="pendapatan">Rp 0</p>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const hargaProduk = {
+            "Sunscreen facetology": 90000,
+            "Time Phoria": 120000,
+            "cleanser Dorskin": 100000,
+            "Micellar Water G2g": 40000,
+            "Body Serum Grace and Glow": 62000
+        };
+
+        let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+        let totalPesanan = orders.length;
+        let pending = orders.filter(o => o.status === "Pending").length;
+        let selesai = orders.filter(o => o.status === "Selesai").length;
+        let totalQty = orders.reduce((sum, o) => sum + Number(o.jumlah), 0);
+        let pendapatan = orders.reduce((sum, o) => {
+            return sum + ( (hargaProduk[o.produk] || 0) * o.jumlah );
+        }, 0);
+
+        document.getElementById("totalPesanan").innerText = totalPesanan;
+        document.getElementById("pending").innerText = pending;
+        document.getElementById("selesai").innerText = selesai;
+        document.getElementById("totalQty").innerText = totalQty;
+        document.getElementById("pendapatan").innerText = "Rp " + pendapatan.toLocaleString("id-ID");
+    </script>
+
+    <footer>
+        <p>&copy; 2023 HERLIN SHOP. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
